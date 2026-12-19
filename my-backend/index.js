@@ -271,10 +271,11 @@ const SECRET_KEY = process.env.JWT_SECRET || "fallback_secret_123";
 
 // --- MIDDLEWARE ---
 app.use(cors({
-  origin: 'http://localhost:5173',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], 
+  origin: ['http://localhost:5173', 'https://vercel.app'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true
 }));
+
 app.use(express.json());
 
 // --- NODEMAILER SETUP ---
@@ -300,9 +301,13 @@ const auth = (req, res, next) => {
 };
 
 // --- DATABASE CONNECTION ---
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB Connected!"))
-  .catch(err => console.log("❌ DB Connection Error: ", err));
+
+if (process.env.MONGO_URI) {
+  mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log("✅ MongoDB Connected!"))
+    .catch(err => console.log("❌ DB Connection Error: ", err));
+}
+
 
 // --- MODELS ---
 const Register = mongoose.model('Register', new mongoose.Schema({
@@ -694,9 +699,16 @@ app.post('/api/contact', async (req, res) => {
         res.status(201).json({ message: "Message Sent!" });
     } catch (error) { res.status(500).json({ message: "Error saving contact submission" }); }
 });
+app.get('/', (req, res) => {
+  res.send('Al-Quran Backend is Live!');
+});
+
+
+
 
 // --- SERVER INITIALIZATION ---
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`🚀 Server is running smoothly on port ${PORT}`);
 });
+module.exports = app;
