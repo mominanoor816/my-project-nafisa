@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 
 // Core Layout Components
 import Navbar from "./assets/components/navbar/Navbar";
-import Main from "./assets/components/banner/main"; // Hero Section
+import Main from "./assets/components/banner/Main"; // Hero Section
 import Banner from "./assets/components/banner/Banner"; // CTA Section
 import TrialButton from "./assets/components/TrialButton.jsx";
 import About from "./assets/components/about/About";
