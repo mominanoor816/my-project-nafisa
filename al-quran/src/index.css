@@ -1,0 +1,15 @@
+@import "tailwindcss";
+/* body {
+  font-family: sans-serif;
+} */
+
+@theme {
+  /* --color-primary: #6bc4a8;
+  
+  --color-secondary: #374151; */
+
+    --color-primary: #0A3862
+
+    --color-secondary: #3B82A6;
+ 
+}
